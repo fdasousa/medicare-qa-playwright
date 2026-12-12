@@ -1,0 +1,17 @@
+{
+  "name": "medicare-qa-playwright-bdd",
+  "private": true,
+  "scripts": {
+    "bdd:gen": "bddgen",
+    "test": "npm run bdd:gen && playwright test",
+    "test:ui": "npm run bdd:gen && playwright test --project=ui",
+    "test:api": "playwright test --project=api",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@types/node": "^22.0.0",
+    "playwright-bdd": "^8.0.0",
+    "typescript": "^5.7.0"
+  }
+}
