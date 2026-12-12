@@ -1,3 +1,4 @@
+
 import { APIRequestContext, expect } from '@playwright/test';
 
 export interface CredenciaisAdmin {
@@ -19,6 +20,7 @@ export async function criarUtilizadorEObterToken(
       administrador: user.administrador,
     },
   });
+
   expect(createRes.status()).toBe(201);
 
   const loginRes = await request.post('/login', {
@@ -27,6 +29,7 @@ export async function criarUtilizadorEObterToken(
       password: user.password,
     },
   });
+
   expect(loginRes.status()).toBe(200);
 
   const body = await loginRes.json();
