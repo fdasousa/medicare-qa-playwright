@@ -8,10 +8,21 @@ export class ProdutosApi {
     return this.request.get('/produtos', { params });
   }
 
+  obterProduto(id: string) {
+    return this.request.get(`/produtos/${id}`);
+  }
+
   criarProduto(produto: NovoProduto, token?: string) {
     return this.request.post('/produtos', {
       data: produto,
       headers: token ? { Authorization: token } : {},
+    });
+  }
+
+  atualizarProduto(id: string, produto: NovoProduto, token: string) {
+    return this.request.put(`/produtos/${id}`, {
+      data: produto,
+      headers: { Authorization: token },
     });
   }
 
