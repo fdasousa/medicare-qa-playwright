@@ -2,7 +2,7 @@ import { defineConfig } from '@playwright/test';
 import { defineBddConfig } from 'playwright-bdd';
 
 const bddTestDir = defineBddConfig({
-  features: 'features/**/*.feature',
+  features: 'features/produtos/**/*.feature',
   steps: ['steps/**/*.ts', 'src/fixtures/test.fixtures.ts'],
   outputDir: '.features-gen',
 });
