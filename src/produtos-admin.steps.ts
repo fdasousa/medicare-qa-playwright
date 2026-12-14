@@ -1,25 +1,15 @@
 import { createBdd } from 'playwright-bdd';
 import { test, expect } from '../src/fixtures/test.fixtures';
+import { ADMIN_FIXO, obterTokenAdminFixo } from './api/auth.api';
 
 const { Given, When, Then } = createBdd(test);
 
 Given('que estou autenticado como administrador', async ({ page, request }) => {
-  const id = `${Date.now()}-${Math.floor(Math.random() * 10000)}`;
-  const email = `admin.${id}@qa.local`;
-  const password = 'Password123!';
-
-  await request.post('https://serverest.dev/usuarios', {
-    data: {
-      nome: `Admin E2E ${id}`,
-      email,
-      password,
-      administrador: 'true',
-    },
-  });
+  await obterTokenAdminFixo(request);
 
   await page.goto('/login');
-  await page.getByTestId('email').fill(email);
-  await page.getByTestId('senha').fill(password);
+  await page.getByTestId('email').fill(ADMIN_FIXO.email);
+  await page.getByTestId('senha').fill(ADMIN_FIXO.password);
   await page.getByTestId('entrar').click();
   await expect(page).toHaveURL(/\/admin\/home/);
 });
