@@ -2,11 +2,11 @@ import { expect, Locator, Page } from '@playwright/test';
 import { NovoProduto } from '../data/produto.factory';
 
 export class ProdutosPage {
-  private readonly nomeInput: Locator;
-  private readonly precoInput: Locator;
-  private readonly descricaoInput: Locator;
-  private readonly quantidadeInput: Locator;
-  private readonly submeterBtn: Locator;
+  readonly nomeInput: Locator;
+  readonly precoInput: Locator;
+  readonly descricaoInput: Locator;
+  readonly quantidadeInput: Locator;
+  readonly submeterBtn: Locator;
 
   constructor(private readonly page: Page) {
     this.nomeInput = page.getByTestId('nome');
@@ -24,15 +24,31 @@ export class ProdutosPage {
     await this.page.goto('/admin/listarprodutos');
   }
 
-  async registarProduto(produto: NovoProduto) {
+  async preencherFormulario(produto: NovoProduto) {
     await this.nomeInput.fill(produto.nome);
     await this.precoInput.fill(String(produto.preco));
     await this.descricaoInput.fill(produto.descricao);
     await this.quantidadeInput.fill(String(produto.quantidade));
+  }
+
+  async registarProduto(produto: NovoProduto) {
+    await this.preencherFormulario(produto);
+    await this.submeterBtn.click();
+  }
+
+  async clicarCadastrar() {
     await this.submeterBtn.click();
   }
 
   async validarProdutoNaListagem(nomeProduto: string) {
     await expect(this.page.getByRole('cell', { name: nomeProduto })).toBeVisible();
+  }
+
+  async obterValidationMessagePreco(): Promise<string> {
+    return this.precoInput.evaluate((el: HTMLInputElement) => el.validationMessage);
+  }
+
+  async obterValorPreco(): Promise<string> {
+    return this.precoInput.inputValue();
   }
 }
