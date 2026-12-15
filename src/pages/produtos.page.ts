@@ -6,6 +6,7 @@ export class ProdutosPage {
   readonly precoInput: Locator;
   readonly descricaoInput: Locator;
   readonly quantidadeInput: Locator;
+  readonly imagemInput: Locator;
   readonly submeterBtn: Locator;
 
   constructor(private readonly page: Page) {
@@ -13,6 +14,7 @@ export class ProdutosPage {
     this.precoInput = page.getByTestId('preco');
     this.descricaoInput = page.getByTestId('descricao');
     this.quantidadeInput = page.getByTestId('quantity');
+    this.imagemInput = page.getByTestId('imagem');
     this.submeterBtn = page.getByTestId('cadastarProdutos');
   }
 
